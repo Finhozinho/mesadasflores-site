@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mesa das Flores · Em construção</title>
+  <meta name="description" content="O site da Mesa das Flores está florescendo. Enquanto isso, agende a sua leitura pelo WhatsApp.">
+  <meta name="theme-color" content="#2f0f1c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mesa das Flores · Em construção">
+  <meta property="og:description" content="Cartomancia e trabalhos espirituais. O site está florescendo; agende a sua leitura pelo WhatsApp.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b1220'/%3E%3Cg fill='%23d2a24c'%3E%3Cellipse cx='16' cy='8.5' rx='4' ry='6'/%3E%3Cellipse cx='16' cy='8.5' rx='4' ry='6' transform='rotate(72 16 16)'/%3E%3Cellipse cx='16' cy='8.5' rx='4' ry='6' transform='rotate(144 16 16)'/%3E%3Cellipse cx='16' cy='8.5' rx='4' ry='6' transform='rotate(216 16 16)'/%3E%3Cellipse cx='16' cy='8.5' rx='4' ry='6' transform='rotate(288 16 16)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fdf8f4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --vinho: #3b1220; --vinho-fundo: #2f0f1c; --brilho: #5b1c38; --ink: #1c0811;
+      --dourado: #d2a24c; --dourado-claro: #dfb162; --framboesa: #d77b9b;
+      --texto: #f6ebe3; --muted: #cdb3b8; --line: rgba(210, 162, 76, .3);
+      --serif: "Cormorant Garamond", Georgia, serif; --display: "Cinzel", "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font: 400 1.0625rem/1.7 var(--sans); color: var(--texto); -webkit-font-smoothing: antialiased;
+      background: radial-gradient(ellipse 70% 60% at 50% 18%, var(--brilho), transparent 70%), var(--vinho-fundo);
+      min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: 1fr auto; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 2px solid var(--dourado); outline-offset: 3px; border-radius: 8px; }
+
+    main { position: relative; z-index: 1; display: grid; place-items: center; padding: clamp(36px, 8vw, 90px) 24px 24px; text-align: center; }
+    .box { width: min(640px, 100%); display: grid; justify-items: center; gap: 20px; }
+
+    .flor { width: clamp(76px, 16vw, 104px); color: var(--dourado); fill: currentColor; animation: gira 40s linear infinite; filter: drop-shadow(0 8px 24px rgba(210, 162, 76, .25)); }
+    .marca { margin: 4px 0 0; font: 600 clamp(1.5rem, 6vw, 2.5rem)/1.2 var(--display); letter-spacing: .2em; text-transform: uppercase; }
+    .sub { margin: -6px 0 0; font: 500 .72rem/1.6 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--dourado-claro); }
+
+    .filete { display: flex; align-items: center; gap: 14px; width: min(360px, 80%); color: var(--dourado); margin: 10px 0 4px; }
+    .filete::before, .filete::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, currentColor); opacity: .6; }
+    .filete::after { transform: scaleX(-1); }
+    .filete i { width: 7px; height: 7px; transform: rotate(45deg); background: currentColor; }
+
+    .selo { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); font: 600 .74rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--dourado-claro); }
+    .selo::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--dourado); animation: pulsa 2.4s infinite; }
+
+    h1 { margin: 4px 0 0; font: 600 clamp(2.2rem, 7.4vw, 3.9rem)/1.06 var(--serif); letter-spacing: -.01em; }
+    h1 em { font-style: italic; font-weight: 500; color: var(--dourado-claro); }
+    .texto { margin: 0; max-width: 34em; color: var(--muted); }
+
+    .acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 28px; border-radius: 999px; border: 1px solid transparent; font: 600 .95rem/1 var(--sans); letter-spacing: .02em; transition: transform .25s, box-shadow .25s, border-color .25s, color .25s; }
+    .btn--ouro { background: linear-gradient(135deg, #efc37a, #c9963f); color: #2a1608; box-shadow: 0 10px 34px -12px rgba(210, 162, 76, .55); }
+    .btn--ouro:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -10px rgba(210, 162, 76, .7); }
+    .btn--vazado { border-color: var(--line); color: var(--texto); }
+    .btn--vazado:hover { border-color: var(--dourado); color: var(--dourado-claro); }
+    .btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+    footer { position: relative; z-index: 1; padding: 22px 24px 28px; text-align: center; font-size: .8rem; color: #a98f97; }
+
+    /* pétalas flutuando ao fundo */
+    .petalas { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+    .petalas i { position: absolute; top: -8%; width: var(--s); height: calc(var(--s) * 1.45); border-radius: 60% 40% 60% 40% / 70% 70% 30% 30%; background: linear-gradient(160deg, var(--c), transparent); opacity: 0; left: var(--x); animation: cai var(--t) linear var(--d) infinite; }
+    .petalas i:nth-child(1) { --x: 8%;  --s: 14px; --t: 19s; --d: -2s;  --c: #d2a24c; }
+    .petalas i:nth-child(2) { --x: 22%; --s: 10px; --t: 24s; --d: -9s;  --c: #d77b9b; }
+    .petalas i:nth-child(3) { --x: 38%; --s: 16px; --t: 21s; --d: -14s; --c: #d2a24c; }
+    .petalas i:nth-child(4) { --x: 55%; --s: 11px; --t: 26s; --d: -5s;  --c: #d77b9b; }
+    .petalas i:nth-child(5) { --x: 70%; --s: 15px; --t: 20s; --d: -11s; --c: #d2a24c; }
+    .petalas i:nth-child(6) { --x: 84%; --s: 12px; --t: 25s; --d: -17s; --c: #d77b9b; }
+    .petalas i:nth-child(7) { --x: 93%; --s: 9px;  --t: 22s; --d: -7s;  --c: #d2a24c; }
+
+    @keyframes gira { to { transform: rotate(360deg); } }
+    @keyframes pulsa { 70% { box-shadow: 0 0 0 9px rgba(210, 162, 76, 0); } 0% { box-shadow: 0 0 0 0 rgba(210, 162, 76, .6); } }
+    @keyframes cai { 0% { transform: translate3d(0, 0, 0) rotate(0); opacity: 0; } 8% { opacity: .55; } 90% { opacity: .35; } 100% { transform: translate3d(-60px, 115vh, 0) rotate(300deg); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .petalas { display: none; } }
+    @media (max-width: 520px) { .acoes .btn { width: 100%; } }
+  </style>
+</head>
+<body>
+
+<div class="petalas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<main>
+  <div class="box">
+    <svg class="flor" viewBox="0 0 24 24" aria-hidden="true">
+      <g fill="currentColor"><ellipse cx="12" cy="6.4" rx="3.1" ry="4.6"/><ellipse cx="12" cy="6.4" rx="3.1" ry="4.6" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.4" rx="3.1" ry="4.6" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.4" rx="3.1" ry="4.6" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.4" rx="3.1" ry="4.6" transform="rotate(288 12 12)"/></g>
+      <circle cx="12" cy="12" r="2.3" fill="#fff8f0"/>
+    </svg>
+    <p class="marca">Mesa das Flores</p>
+    <p class="sub">Cartomancia e trabalhos espirituais</p>
+
+    <div class="filete" aria-hidden="true"><i></i></div>
+
+    <span class="selo">Em construção</span>
+    <h1>O nosso site está <em>florescendo</em></h1>
+    <p class="texto">Estamos preparando um espaço novo para você conhecer cada leitura e escolher a que fala com o seu momento. Enquanto isso, a Mari atende pelo WhatsApp.</p>
+
+    <div class="acoes">
+      <a class="btn btn--ouro" href="https://wa.me/message/PIJBACWB3V7UG1">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 00-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1012 3.5z"/></svg>
+        Agendar leitura
+      </a>
+      <a class="btn btn--vazado" href="https://www.instagram.com/mesadasflores_/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg>
+        Instagram
+      </a>
+      <a class="btn btn--vazado" href="https://www.tiktok.com/@mesadasflores" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v11.5a3.2 3.2 0 11-2.4-3.1M14 4c.4 2.6 2.1 4 4.5 4.2"/></svg>
+        TikTok
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>© <span id="ano">2026</span> Mesa das Flores. Todos os direitos reservados.</footer>
+
+<script>document.getElementById('ano').textContent = new Date().getFullYear();</script>
+</body>
+</html>
