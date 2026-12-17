@@ -52,14 +52,14 @@
     .spark { position: absolute; width: var(--s); aspect-ratio: 1; background: var(--c, var(--ouro)); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); opacity: .8; animation: pisca var(--t) ease-in-out var(--d) infinite; }
 
     main { position: relative; z-index: 1; flex: 1; display: grid; place-items: center; padding: clamp(20px, 4vh, 48px) 20px 8px; text-align: center; }
-    .box { width: min(720px, 100%); display: grid; justify-items: center; }
+    .box { width: min(780px, 100%); display: grid; justify-items: center; }
 
     /* arco com a logo oficial, como nos posts */
-    .arco { position: relative; width: min(430px, 86vw, 44vh); padding: clamp(16px, 4vw, 30px) clamp(12px, 3.4vw, 24px) clamp(14px, 3.4vw, 24px); border: 1px solid rgba(250, 191, 37, .55); border-radius: 999px 999px 26px 26px; background: radial-gradient(ellipse 70% 55% at 50% 38%, rgba(255, 154, 34, .16), transparent 72%); box-shadow: 0 30px 80px -40px rgba(0, 0, 0, .6), inset 0 0 60px -30px rgba(250, 191, 37, .35); }
+    .arco { position: relative; width: min(420px, 86vw, 39vh); padding: clamp(16px, 4vw, 30px) clamp(12px, 3.4vw, 24px) clamp(14px, 3.4vw, 24px); border: 1px solid rgba(250, 191, 37, .55); border-radius: 999px 999px 26px 26px; background: radial-gradient(ellipse 70% 55% at 50% 38%, rgba(255, 154, 34, .16), transparent 72%); box-shadow: 0 30px 80px -40px rgba(0, 0, 0, .6), inset 0 0 60px -30px rgba(250, 191, 37, .35); }
     .arco::before { content: ""; position: absolute; inset: -9px; border: 1px solid rgba(243, 180, 202, .28); border-radius: 999px 999px 32px 32px; pointer-events: none; }
     .arco img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 22px rgba(255, 154, 34, .35)); }
 
-    .ornamento { display: flex; align-items: center; gap: 12px; margin: clamp(16px, 3vh, 28px) 0 8px; color: var(--ouro); }
+    .ornamento { display: flex; align-items: center; gap: 12px; margin: clamp(12px, 2.4vh, 24px) 0 6px; color: var(--ouro); }
     .ornamento::before, .ornamento::after { content: ""; width: clamp(44px, 12vw, 90px); height: 1px; background: linear-gradient(90deg, transparent, currentColor); opacity: .7; }
     .ornamento::after { transform: scaleX(-1); }
     .ornamento span { font-size: .8rem; letter-spacing: .5em; margin-right: -.5em; }
@@ -67,9 +67,9 @@
     .rotulo { margin: 0; font: 500 clamp(.78rem, 2.4vw, .92rem)/1.4 var(--display); letter-spacing: .34em; text-transform: uppercase; color: var(--rosa); }
     h1 { margin: 6px 0 0; font: 600 clamp(1.7rem, 5.6vw, 2.7rem)/1.12 var(--display); letter-spacing: .04em; color: var(--ouro); text-shadow: 0 2px 30px rgba(255, 154, 34, .25); }
     .frase { margin: 10px 0 0; font: italic 400 clamp(1.2rem, 3.4vw, 1.5rem)/1.4 var(--serif); color: var(--rosa); }
-    .texto { margin: 12px 0 0; max-width: 31em; font-size: 1.12rem; color: var(--texto); opacity: .92; }
+    .texto { margin: 10px 0 0; max-width: 37em; font-size: 1.12rem; color: var(--texto); opacity: .92; }
 
-    .acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+    .acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 28px; border-radius: 999px; border: 1px solid transparent; font: 600 .86rem/1 var(--display); letter-spacing: .16em; text-transform: uppercase; transition: transform .25s, box-shadow .25s, background .25s, border-color .25s, color .25s; }
     .btn--ouro { background: linear-gradient(135deg, var(--ouro-claro), var(--ouro) 45%, var(--ouro-2)); color: var(--vinho); box-shadow: 0 12px 34px -12px rgba(255, 154, 34, .7); }
     .btn--ouro:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -10px rgba(255, 154, 34, .85); }
@@ -77,7 +77,7 @@
     .btn--linha:hover { background: rgba(250, 191, 37, .1); border-color: var(--ouro); }
     .btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-    footer { position: relative; z-index: 1; padding: 14px 20px 22px; text-align: center; }
+    footer { position: relative; z-index: 1; padding: 10px 20px 18px; text-align: center; }
     footer .contato { margin: 0; font: 500 clamp(.78rem, 2.6vw, .98rem)/1.6 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--ouro); }
     footer .contato a:hover { color: var(--ouro-claro); }
     footer small { display: block; margin-top: 8px; font: 400 .9rem/1.4 var(--serif); color: var(--rosa); opacity: .8; }
@@ -111,7 +111,7 @@
     <div class="ornamento" aria-hidden="true"><span>✦ ✦ ✦</span></div>
 
     <p class="rotulo">Site em construção</p>
-    <h1>Em breve, uma nova mesa</h1>
+    <h1>O nosso site está florescendo</h1>
     <p class="frase">Veja o que as cartas reservam para você</p>
     <p class="texto">Estamos preparando o nosso espaço para você conhecer cada leitura e escolher a que fala com o seu momento. Enquanto isso, agende a sua leitura pelo WhatsApp.</p>
 
